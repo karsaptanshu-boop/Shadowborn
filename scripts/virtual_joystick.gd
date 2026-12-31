@@ -12,9 +12,12 @@ var knob: ColorRect
 func _ready():
     add_to_group("virtual_joystick")
 
-    set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-    position = Vector2(35, -165)
-    size = Vector2(150, 150)
+    set_anchors_preset(Control.PRESET_TOP_LEFT)
+
+var screen_size = get_viewport_rect().size
+
+position = Vector2(35, screen_size.y - 185)
+size = Vector2(150, 150)
 
     mouse_filter = Control.MOUSE_FILTER_STOP
 
