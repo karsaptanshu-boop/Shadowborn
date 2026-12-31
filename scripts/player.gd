@@ -6,24 +6,39 @@ extends CharacterBody2D
 
 var gravity: float = 980.0
 var joystick: Control
+var jump_requested := false
 
 func _ready():
+    call_deferred("connect_mobile_controls")
+
+func connect_mobile_controls():
     joystick = get_tree().get_first_node_in_group("virtual_joystick")
 
-func _physics_process(delta: float) -> void:
+    var controls = get_tree().get_first_node_in_group("combat_controls")
+
+    if controls:
+        controls.jump_pressed.connect(request_jump)
+
+func request_jump():
+    jump_requested = true
+
+func _physics_process(delta):
     if not is_on_floor():
         velocity.y += gravity * delta
 
     var direction = Input.get_axis("ui_left", "ui_right")
 
     if joystick != null:
-        var joystick_direction = joystick.get_direction()
-        if abs(joystick_direction.x) > 0.15:
-            direction = joystick_direction.x
+        var stick = joystick.get_direction()
+
+        if abs(stick.x) > 0.15:
+            direction = stick.x
 
     velocity.x = direction * speed
 
-    if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+    if jump_requested and is_on_floor():
         velocity.y = jump_velocity
+
+    jump_requested = false
 
     move_and_slide()
