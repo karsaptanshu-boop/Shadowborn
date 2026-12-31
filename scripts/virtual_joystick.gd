@@ -1,4 +1,4 @@
-
+add_to_group("virtual_joystick")
 extends Control
 
 var direction := Vector2.ZERO
