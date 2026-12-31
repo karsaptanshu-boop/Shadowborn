@@ -7,6 +7,7 @@ signal dash_pressed
 signal block_changed(is_blocking: bool)
 
 func _ready():
+    add_to_group("combat_controls")
     create_action_button("JUMP", Vector2(-190, -160), jump_pressed.emit)
     create_action_button("ATTACK", Vector2(-90, -160), attack_pressed.emit)
     create_action_button("DASH", Vector2(-90, -65), dash_pressed.emit)
