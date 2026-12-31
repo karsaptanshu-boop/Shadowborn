@@ -1,4 +1,4 @@
-add_to_group("virtual_joystick")
+
 extends Control
 
 var direction := Vector2.ZERO
@@ -11,7 +11,8 @@ var base: ColorRect
 var knob: ColorRect
 
 func _ready():
-    custom_minimum_size = Vector2(150, 150)
+    add_to_group("virtual_joystick")
+
     base = ColorRect.new()
     base.size = Vector2(130, 130)
     base.position = Vector2(10, 10)
@@ -27,6 +28,7 @@ func _ready():
 func _gui_input(event):
     if event is InputEventScreenTouch:
         is_pressed = event.pressed
+
         if not is_pressed:
             direction = Vector2.ZERO
             knob.position = Vector2(48, 48)
